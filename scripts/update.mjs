@@ -20,13 +20,28 @@ const key = process.env.QNET_KEY;
 const ymd = (s) => (s && /^\d{8}$/.test(s) ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : null);
 const pair = (a, b) => (ymd(a) ? [ymd(a), ymd(b) || ymd(a)] : null);
 
+// https가 안 되면 http로 한 번 더 시도 (apis.data.go.kr 는 둘 다 제공)
+async function getJson(q) {
+  let lastErr;
+  for (const base of [API, API.replace("https://", "http://")]) {
+    try {
+      const res = await fetch(`${base}?${q}`, { signal: AbortSignal.timeout(30000) });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${text.slice(0, 300)}`);
+      try { return JSON.parse(text); } catch { throw new Error(`JSON 아님: ${text.slice(0, 300)}`); }
+    } catch (e) {
+      lastErr = e;
+      console.error(`요청 실패 (${base.split("/")[0]}):`, e.message, e.cause?.code ?? "", e.cause?.message ?? "");
+    }
+  }
+  throw lastErr;
+}
+
 async function fetchAll(params) {
   const items = [];
   for (let page = 1; page < 50; page++) {
     const q = new URLSearchParams({ serviceKey: key, numOfRows: "100", pageNo: String(page), dataFormat: "json", implYy: String(year), ...params });
-    const res = await fetch(`${API}?${q}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${await res.text()}`);
-    const body = await res.json();
+    const body = await getJson(q);
     const b = body.body ?? body.response?.body ?? {};
     let list = b.items?.item ?? b.items ?? [];
     if (!Array.isArray(list)) list = [list];
