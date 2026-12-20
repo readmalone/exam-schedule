@@ -114,7 +114,9 @@ if (rawYear || key) {
       const g = `S-${name}`;
       groups[g] ??= { label: name, rounds: [], source: apiSource, verified: true };
       groups[g].rounds.push(toRound(it));
-      if (!exams.some((e) => e.name === name)) exams.push({ name, aliases: [], category: "국가전문자격", agency: "한국산업인력공단 등", group: g });
+      const known = exams.find((e) => e.name === name || e.group === `PRO-${name}`);
+      if (known) known.group = g; // 직접 넣어 둔 일정보다 API 값을 우선
+      else exams.push({ name, aliases: [], category: "국가전문자격", agency: "한국산업인력공단 등", group: g });
     }
     apiOk = true;
     console.log(`${rawYear ? "PC 업로드 데이터" : "API"} OK: 기술 ${tech.length}건, 전문 ${pro.length}건`);
