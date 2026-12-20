@@ -69,15 +69,24 @@ function techGroup(desc = "") {
   return null;
 }
 
+// PC(국내 IP)에서 올린 원본 응답이 있으면 API 대신 사용 (공공데이터포털이 해외 서버 접속을 막음)
+const rawPath = ROOT + "data/raw/qnet.json";
+const raw = existsSync(rawPath) ? JSON.parse(await readFile(rawPath, "utf8")) : null;
+const rawYear = raw?.[String(year)];
+async function source(params) {
+  if (rawYear) return params.jmCd ? rawYear.JM?.[params.jmCd] ?? [] : rawYear[params.qualgbCd] ?? [];
+  return fetchAll(params);
+}
+
 const groups = structuredClone(manual.groups);
 const exams = structuredClone(manual.exams);
 const apiSource = { name: "한국산업인력공단 국가자격 시험일정 조회 서비스 (공공데이터포털)", url: "https://www.data.go.kr/data/15074408/openapi.do" };
 let apiOk = false;
 
-if (key) {
+if (rawYear || key) {
   try {
     // (a) 국가기술자격 공통 일정 → 등급별 그룹
-    const tech = await fetchAll({ qualgbCd: "T" });
+    const tech = await source({ qualgbCd: "T" });
     const byGroup = {};
     for (const it of tech) {
       const g = techGroup(it.description);
@@ -89,7 +98,7 @@ if (key) {
 
     // (b) 종목코드(jmCd)가 적힌 시험은 종목별 일정으로 덮어씀 (회차 미시행 종목 반영)
     for (const ex of exams.filter((e) => e.jmCd)) {
-      const list = await fetchAll({ jmCd: ex.jmCd });
+      const list = await source({ jmCd: ex.jmCd });
       if (list.length) {
         const g = `JM-${ex.jmCd}`;
         groups[g] = { label: ex.name, rounds: list.map(toRound), source: apiSource, verified: true };
@@ -98,7 +107,7 @@ if (key) {
     }
 
     // (c) 국가전문자격(공인중개사, 감정평가사 등): 시험마다 그룹을 만들고 목록에 추가
-    const pro = await fetchAll({ qualgbCd: "S" });
+    const pro = await source({ qualgbCd: "S" });
     for (const it of pro) {
       const name = (it.jmNm || it.description || "").replace(/\d{4}년도?|제\s*\d+\s*회|\(.*?\)/g, "").trim();
       if (!name) continue;
@@ -108,12 +117,12 @@ if (key) {
       if (!exams.some((e) => e.name === name)) exams.push({ name, aliases: [], category: "국가전문자격", agency: "한국산업인력공단 등", group: g });
     }
     apiOk = true;
-    console.log(`API OK: 기술 ${tech.length}건, 전문 ${pro.length}건`);
+    console.log(`${rawYear ? "PC 업로드 데이터" : "API"} OK: 기술 ${tech.length}건, 전문 ${pro.length}건`);
   } catch (e) {
     console.error("API 호출 실패, manual.json 값으로 진행:", e.message);
   }
 } else {
-  console.log("QNET_KEY 없음: manual.json 값만 사용");
+  console.log("API 데이터 없음: manual.json 값만 사용");
 }
 
 // 이전 데이터와 비교해 변경 내역 기록
