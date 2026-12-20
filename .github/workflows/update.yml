@@ -1,0 +1,45 @@
+name: 시험일정 갱신 및 배포
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 매일 06:00 (한국시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 공공데이터포털에서 일정 받기
+        env:
+          QNET_KEY: ${{ secrets.QNET_KEY }}
+        run: node scripts/update.mjs
+      - name: 바뀐 일정이 있으면 커밋
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "schedule-bot"
+            git config user.email "schedule-bot@users.noreply.github.com"
+            git add data
+            git commit -m "시험일정 자동 갱신 $(TZ=Asia/Seoul date +%F)"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
