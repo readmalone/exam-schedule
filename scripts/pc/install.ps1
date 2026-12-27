@@ -8,8 +8,21 @@ New-Item -ItemType Directory -Force -Path $Dir | Out-Null
 
 Write-Host ''
 Write-Host '== Exam schedule updater setup ==' -ForegroundColor Cyan
-$k = Read-Host 'Paste data.go.kr service key (Decoding key)' -AsSecureString
-$t = Read-Host 'Paste GitHub token (github_pat_...)' -AsSecureString
+# Plain Read-Host so that Ctrl+V / right-click paste works (secure prompts break Ctrl+V).
+function Ask($prompt, $check, $hint) {
+  while ($true) {
+    $v = (Read-Host $prompt).Trim()
+    if (& $check $v) { Write-Host ("  OK ({0} characters received)" -f $v.Length) -ForegroundColor Green; return $v }
+    Write-Host "  That does not look right: $hint Please paste again." -ForegroundColor Yellow
+  }
+}
+$kp = Ask 'Paste data.go.kr service key (Decoding key)' { param($v) $v.Length -ge 40 -and $v -notmatch '\s' } 'the key is usually 60-100 characters.'
+$tp = Ask 'Paste GitHub token (github_pat_...)' { param($v) $v -match '^(github_pat_|ghp_)\S{20,}$' } 'the token starts with github_pat_.'
+Clear-Host
+Write-Host 'Keys received. They are stored encrypted for this Windows user only.' -ForegroundColor Green
+$k = ConvertTo-SecureString $kp -AsPlainText -Force
+$t = ConvertTo-SecureString $tp -AsPlainText -Force
+Remove-Variable kp, tp
 @{ serviceKey = ($k | ConvertFrom-SecureString); githubToken = ($t | ConvertFrom-SecureString) } |
   ConvertTo-Json | Set-Content -Path (Join-Path $Dir 'config.json') -Encoding UTF8
 
