@@ -1,0 +1,542 @@
+{
+    "2026":  {
+                 "T":  [
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           },
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           }
+                       ],
+                 "S":  [
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           },
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           }
+                       ],
+                 "JM":  {
+
+                        }
+             },
+    "2027":  {
+                 "T":  [
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           }
+                       ],
+                 "S":  [
+                           {
+                               "IsSettable":  true,
+                               "IsGettable":  true,
+                               "OverloadDefinitions":  [
+                                                           "System.Object IList.Item(int index) {get;set;}"
+                                                       ],
+                               "TypeNameOfValue":  "System.Object",
+                               "MemberType":  512,
+                               "Value":  {
+                                             "IsSettable":  true,
+                                             "IsGettable":  true,
+                                             "OverloadDefinitions":  [
+                                                                         "System.Object IList.Item(int index) {get;set;}"
+                                                                     ],
+                                             "TypeNameOfValue":  "System.Object",
+                                             "MemberType":  512,
+                                             "Value":  {
+                                                           "IsSettable":  true,
+                                                           "IsGettable":  true,
+                                                           "OverloadDefinitions":  [
+                                                                                       "System.Object IList.Item(int index) {get;set;}"
+                                                                                   ],
+                                                           "TypeNameOfValue":  "System.Object",
+                                                           "MemberType":  512,
+                                                           "Value":  {
+                                                                         "IsSettable":  true,
+                                                                         "IsGettable":  true,
+                                                                         "OverloadDefinitions":  [
+                                                                                                     "System.Object IList.Item(int index) {get;set;}"
+                                                                                                 ],
+                                                                         "TypeNameOfValue":  "System.Object",
+                                                                         "MemberType":  512,
+                                                                         "Value":  {
+                                                                                       "IsSettable":  true,
+                                                                                       "IsGettable":  true,
+                                                                                       "OverloadDefinitions":  [
+                                                                                                                   "System.Object IList.Item(int index) {get;set;}"
+                                                                                                               ],
+                                                                                       "TypeNameOfValue":  "System.Object",
+                                                                                       "MemberType":  512,
+                                                                                       "Value":  {
+                                                                                                     "IsSettable":  true,
+                                                                                                     "IsGettable":  true,
+                                                                                                     "OverloadDefinitions":  [
+                                                                                                                                 "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                             ],
+                                                                                                     "TypeNameOfValue":  "System.Object",
+                                                                                                     "MemberType":  512,
+                                                                                                     "Value":  {
+                                                                                                                   "IsSettable":  true,
+                                                                                                                   "IsGettable":  true,
+                                                                                                                   "OverloadDefinitions":  [
+                                                                                                                                               "System.Object IList.Item(int index) {get;set;}"
+                                                                                                                                           ],
+                                                                                                                   "TypeNameOfValue":  "System.Object",
+                                                                                                                   "MemberType":  512,
+                                                                                                                   "Value":  {
+                                                                                                                                 "IsSettable":  true,
+                                                                                                                                 "IsGettable":  true,
+                                                                                                                                 "OverloadDefinitions":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "TypeNameOfValue":  "System.Object",
+                                                                                                                                 "MemberType":  512,
+                                                                                                                                 "Value":  "System.Object IList.Item(int index) {get;set;}",
+                                                                                                                                 "Name":  "Item",
+                                                                                                                                 "IsInstance":  true
+                                                                                                                             },
+                                                                                                                   "Name":  "Item",
+                                                                                                                   "IsInstance":  true
+                                                                                                               },
+                                                                                                     "Name":  "Item",
+                                                                                                     "IsInstance":  true
+                                                                                                 },
+                                                                                       "Name":  "Item",
+                                                                                       "IsInstance":  true
+                                                                                   },
+                                                                         "Name":  "Item",
+                                                                         "IsInstance":  true
+                                                                     },
+                                                           "Name":  "Item",
+                                                           "IsInstance":  true
+                                                       },
+                                             "Name":  "Item",
+                                             "IsInstance":  true
+                                         },
+                               "Name":  "Item",
+                               "IsInstance":  true
+                           }
+                       ],
+                 "JM":  {
+
+                        }
+             }
+}
