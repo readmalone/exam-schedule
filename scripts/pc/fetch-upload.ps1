@@ -58,7 +58,9 @@ function Get-Items($key, $year, $extra) {
       throw "data.go.kr answered (implYy=$year$extra): $raw"
     }
     $list = $body.items
-    if ($list -and $list.item) { $list = $list.item }
+    # items may be an array or an object { item: [...] }. Never use .item on an array:
+    # Windows PowerShell 5.1 then returns the IList.Item method instead of the data.
+    if ($list -and -not ($list -is [array]) -and $list.PSObject.Properties['item']) { $list = $list.PSObject.Properties['item'].Value }
     $list = @($list | Where-Object { $_ })
     $all += $list
     $total = [int]$body.totalCount
