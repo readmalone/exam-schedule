@@ -71,6 +71,7 @@ td.now{color:var(--acc);font-weight:700}
 .src a{color:inherit}
 .soon li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
 .soon ul{list-style:none;margin:0;padding:0}
+.lnk{background:none;color:var(--ink);padding:0;min-height:0;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .soon button{background:none;color:var(--ink);padding:0;text-align:left;font-weight:600;min-height:0}
 .soon small{display:block;color:var(--mute);font-weight:400}
 .dd{font-weight:800;color:var(--acc);white-space:nowrap}
@@ -207,7 +208,7 @@ function suggest(){
  cur=search($('#q').value).slice(0,8);sel=-1;
  $('#sug').innerHTML=cur.map((e,i)=>`<li><button type="button" role="option" data-i="${i}" aria-selected="false">${esc(e.name)}<small>${esc(e.category)}</small></button></li>`).join('');
 }
-function pick(e){if(!e)return;$('#q').value=e.name;$('#sug').innerHTML='';show(e);try{localStorage.setItem('last-exam',e.name)}catch{}}
+function pick(e){if(!e)return;$('#q').value=e.name;$('#sug').innerHTML='';show(e)}
 function byName(n){return EX.find(e=>e.name===n)}
 
 function start(data){
@@ -219,8 +220,18 @@ function start(data){
  for(const e of EX)if(!cats.includes(e.category))cats.push(e.category);
  $('#all').innerHTML=cats.map(c=>{const l=EX.filter(e=>e.category===c);return l.length?`<div class="cat"><h4>${esc(c)} (${l.length})</h4><div>${l.map(e=>`<button type="button" data-n="${esc(e.name)}">${esc(e.name)}</button>`).join('')}</div></div>`:''}).join('');
  let first=null;try{first=new URL(location.href).searchParams.get('q')}catch{}
- if(!first)try{first=localStorage.getItem('last-exam')}catch{}
- pick((first&&(byName(first)||search(first)[0]))||byName('정보처리기사')||EX[0]);
+ const hit=first&&(byName(first)||search(first)[0]);
+ if(hit)pick(hit);else home();
+}
+// 첫 화면: 검색창은 비우고, 앞으로 60일 안의 시험일을 날짜순으로 보여 줌
+function home(){
+ const lim=new Date(+today+60*864e5),out=[],seen=new Set();
+ for(const e of EX){const g=DATA.groups[e.group];if(!g?.rounds)continue;
+  for(const x of allSteps(g))if(x.kind==='exam'&&x.e>=today&&x.s<=lim){const k=e.group+x.round+x.lab;if(!seen.has(k)){seen.add(k);out.push({e,g,x})}}}
+ out.sort((a,b)=>a.x.s-b.x.s);
+ $('#res').innerHTML=`<div class="head"><div><h2>다가오는 시험</h2><p class="lede" style="margin:6px 0 0">앞으로 60일 안에 치르는 시험이에요. 시험명을 누르면 전체 일정이 나와요.</p></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>시험일</th><th>시험</th><th>회차·단계</th><th>남은 날</th></tr></thead><tbody>${out.slice(0,15).map(({e,g,x})=>`<tr><td>${esc(range([ymd(x.s),ymd(x.e)]))}</td><td><button type="button" class="lnk" data-n="${esc(e.name)}">${esc(g.label)}</button></td><td>${esc(x.round)} ${esc(x.lab)}</td><td class="now">${x.s<=today?'진행 중':dday(x.s)}</td></tr>`).join('')||'<tr><td colspan="4">60일 안에 예정된 시험이 없습니다.</td></tr>'}</tbody></table></div>`;
+ document.title='시험일정 검색';
 }
 
 $('#q').addEventListener('input',suggest);
