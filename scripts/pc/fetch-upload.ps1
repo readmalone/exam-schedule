@@ -47,9 +47,16 @@ function Get-Items($key, $year, $extra) {
     $k = if ($key -match '%[0-9A-Fa-f]{2}') { $key } else { [uri]::EscapeDataString($key) }
     $q = "serviceKey=$k&numOfRows=100&pageNo=$page&dataFormat=json&implYy=$year$extra"
     $j = (Get-Text "$Api`?$q" $null) | ConvertFrom-Json
-    $body = $j.body
-    if (-not $body -and $j.response) { $body = $j.response.body }
-    if (-not $body) { throw "Unexpected response: $(($j | ConvertTo-Json -Depth 5 -Compress).Substring(0, 300))" }
+    $root = if ($j.response) { $j.response } else { $j }
+    $hdr = $root.header
+    $body = $root.body
+    $code = if ($hdr) { [string]$hdr.resultCode } else { '' }
+    if ($code -eq '03' -or ($hdr -and [string]$hdr.resultMsg -match 'NODATA|NO_DATA')) { break }   # no data for this query
+    if (-not $body -or ($code -and $code -ne '00' -and $code -ne '0')) {
+      $raw = ($j | ConvertTo-Json -Depth 6 -Compress)
+      if ($raw.Length -gt 400) { $raw = $raw.Substring(0, 400) }
+      throw "data.go.kr answered (implYy=$year$extra): $raw"
+    }
     $list = $body.items
     if ($list -and $list.item) { $list = $list.item }
     $list = @($list | Where-Object { $_ })
