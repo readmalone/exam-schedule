@@ -53,11 +53,13 @@ async function fetchAll(params) {
 }
 
 function toRound(it) {
-  return {
+  const r = {
     round: it.description || `제${it.implSeq}회`,
     doc: { reg: pair(it.docRegStartDt, it.docRegEndDt), exam: pair(it.docExamStartDt ?? it.docExamDt, it.docExamEndDt ?? it.docExamDt), pass: ymd(it.docPassDt) },
     prac: { reg: pair(it.pracRegStartDt, it.pracRegEndDt), exam: pair(it.pracExamStartDt, it.pracExamEndDt), pass: ymd(it.pracPassDt) },
   };
+  if (!r.prac.reg && !r.prac.exam && !r.prac.pass) delete r.prac;
+  return r;
 }
 
 // 국가기술자격 공통 일정의 회차 설명을 등급 그룹으로 분류
@@ -85,15 +87,26 @@ let apiOk = false;
 
 if (rawYear || key) {
   try {
-    // (a) 국가기술자격 공통 일정 → 등급별 그룹
+    // (a) 국가기술자격 정기검정 → 등급별 그룹
+    //     API에는 상시·CBT 회차(기능사 제7회, 제101회 등)와 빈자리 추가접수 행이 섞여 있어서
+    //     정기 회차만 남기고, 같은 회차는 접수 시작이 가장 이른 행(본 접수)을 씁니다.
+    const MAXSEQ = { "T-기사": 3, "T-기능사": 4 };
     const tech = await source({ qualgbCd: "T" });
     const byGroup = {};
     for (const it of tech) {
       const g = techGroup(it.description);
-      if (g) (byGroup[g] ??= []).push(toRound(it));
+      const seq = Number(it.implSeq);
+      if (!g || !seq || (MAXSEQ[g] && seq > MAXSEQ[g])) continue;
+      const m = (byGroup[g] ??= new Map());
+      const prev = m.get(seq);
+      const start = it.docRegStartDt || it.pracRegStartDt || "99999999";
+      if (!prev || start < (prev.docRegStartDt || prev.pracRegStartDt || "99999999")) m.set(seq, it);
     }
-    for (const [g, rounds] of Object.entries(byGroup)) {
-      groups[g] = { ...(groups[g] ?? { label: g.slice(2) + " 정기검정" }), rounds, source: apiSource, verified: true };
+    for (const [g, m] of Object.entries(byGroup)) {
+      const rounds = [...m.values()].sort((a, b) => a.implSeq - b.implSeq).map((it) => ({ ...toRound(it), round: `제${it.implSeq}회` }));
+      // 정기 회차가 다 올라오기 전(연초 등)에는 직접 넣어 둔 일정을 유지
+      const keep = groups[g]?.rounds?.length ?? 0;
+      if (rounds.length >= keep) groups[g] = { ...(groups[g] ?? { label: g.slice(2) + " 정기검정" }), rounds, source: apiSource, verified: true };
     }
 
     // (b) 종목코드(jmCd)가 적힌 시험은 종목별 일정으로 덮어씀 (회차 미시행 종목 반영)
@@ -106,18 +119,36 @@ if (rawYear || key) {
       }
     }
 
-    // (c) 국가전문자격(공인중개사, 감정평가사 등): 시험마다 그룹을 만들고 목록에 추가
+    // (c) 국가전문자격: API 행에는 시험 이름이 없고 "전문자격 (2027년도 64회 1차)"처럼만 옵니다.
+    //     그래서 manual.json 의 PRO-* 시험 중 회차 번호가 같고 접수일이 가장 가까운(60일 이내) 시험에 붙입니다.
     const pro = await source({ qualgbCd: "S" });
+    const day = (s) => (s ? Date.parse(s) / 864e5 : NaN);
+    const touched = new Set();
     for (const it of pro) {
-      const name = (it.jmNm || it.description || "").replace(/\d{4}년도?|제\s*\d+\s*회|\(.*?\)/g, "").trim();
-      if (!name) continue;
-      const g = `S-${name}`;
-      groups[g] ??= { label: name, rounds: [], source: apiSource, verified: true };
-      groups[g].rounds.push(toRound(it));
-      const known = exams.find((e) => e.name === name || e.group === `PRO-${name}`);
-      if (known) known.group = g; // 직접 넣어 둔 일정보다 API 값을 우선
-      else exams.push({ name, aliases: [], category: "국가전문자격", agency: "한국산업인력공단 등", group: g });
+      const seq = Number(it.implSeq);
+      const stage = /(2차|3차|면접)/.exec(it.description || "")?.[1] || "1차";
+      if (stage === "3차" || stage === "면접") continue;
+      const reg = pair(it.docRegStartDt, it.docRegEndDt);
+      const exam = pair(it.docExamStartDt, it.docExamEndDt);
+      if (!seq || !reg) continue;
+      let best = null;
+      for (const [g, grp] of Object.entries(groups)) {
+        if (!g.startsWith("PRO-") || !grp.rounds?.length) continue;
+        const r = grp.rounds.find((x) => Number(/(\d+)/.exec(x.round)?.[1]) === seq);
+        if (!r) continue;
+        const ref = stage === "2차" && r.prac ? r.prac : r.doc;
+        const dist = Math.abs(day(reg[0]) - day(ref?.reg?.[0]));
+        if (dist <= 60 && (!best || dist < best.dist)) best = { g, r, dist };
+      }
+      if (!best) continue;
+      const slot = stage === "2차" && best.r.prac ? best.r.prac : best.r.doc;
+      if (stage === "2차" && !best.r.prac) continue;
+      slot.reg = reg;
+      if (exam) slot.exam = exam;
+      if (ymd(it.docPassDt)) slot.pass = ymd(it.docPassDt);
+      touched.add(best.g);
     }
+    for (const g of touched) Object.assign(groups[g], { source: apiSource, verified: true });
     apiOk = true;
     console.log(`${rawYear ? "PC 업로드 데이터" : "API"} OK: 기술 ${tech.length}건, 전문 ${pro.length}건`);
   } catch (e) {
