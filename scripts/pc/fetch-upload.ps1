@@ -45,7 +45,7 @@ function Get-Items($key, $year, $extra) {
   for ($page = 1; $page -lt 50; $page++) {
     # Decoding key is URL-encoded here; an Encoding key (already has %xx) is used as is
     $k = if ($key -match '%[0-9A-Fa-f]{2}') { $key } else { [uri]::EscapeDataString($key) }
-    $q = "serviceKey=$k&numOfRows=100&pageNo=$page&dataFormat=json&implYy=$year$extra"
+    $q = "serviceKey=$k&numOfRows=50&pageNo=$page&dataFormat=json&implYy=$year$extra"
     $j = (Get-Text "$Api`?$q" $null) | ConvertFrom-Json
     $root = if ($j.response) { $j.response } else { $j }
     $hdr = $root.header

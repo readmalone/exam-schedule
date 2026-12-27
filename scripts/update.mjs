@@ -40,7 +40,7 @@ async function getJson(q) {
 async function fetchAll(params) {
   const items = [];
   for (let page = 1; page < 50; page++) {
-    const q = new URLSearchParams({ serviceKey: key, numOfRows: "100", pageNo: String(page), dataFormat: "json", implYy: String(year), ...params });
+    const q = new URLSearchParams({ serviceKey: key, numOfRows: "50", pageNo: String(page), dataFormat: "json", implYy: String(year), ...params });
     const body = await getJson(q);
     const b = body.body ?? body.response?.body ?? {};
     let list = b.items?.item ?? b.items ?? [];
