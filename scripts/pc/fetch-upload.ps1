@@ -27,13 +27,25 @@ function Get-Text($url, $headers) {
   $wc = New-Object System.Net.WebClient
   $wc.Encoding = [System.Text.Encoding]::UTF8
   if ($headers) { foreach ($k in $headers.Keys) { $wc.Headers.Add($k, $headers[$k]) } }
-  try { return $wc.DownloadString($url) } finally { $wc.Dispose() }
+  try { return $wc.DownloadString($url) }
+  catch [System.Net.WebException] {
+    $detail = ''
+    if ($_.Exception.Response) {
+      try { $detail = (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd() } catch {}
+    }
+    $host_ = ([uri]$url).Host
+    if ($detail.Length -gt 300) { $detail = $detail.Substring(0, 300) }
+    throw "[$host_] $($_.Exception.Message) $detail"
+  }
+  finally { $wc.Dispose() }
 }
 
 function Get-Items($key, $year, $extra) {
   $all = @()
   for ($page = 1; $page -lt 50; $page++) {
-    $q = "serviceKey=$([uri]::EscapeDataString($key))&numOfRows=100&pageNo=$page&dataFormat=json&implYy=$year$extra"
+    # Decoding key is URL-encoded here; an Encoding key (already has %xx) is used as is
+    $k = if ($key -match '%[0-9A-Fa-f]{2}') { $key } else { [uri]::EscapeDataString($key) }
+    $q = "serviceKey=$k&numOfRows=100&pageNo=$page&dataFormat=json&implYy=$year$extra"
     $j = (Get-Text "$Api`?$q" $null) | ConvertFrom-Json
     $body = $j.body
     if (-not $body -and $j.response) { $body = $j.response.body }
@@ -52,8 +64,8 @@ try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   New-Item -ItemType Directory -Force -Path $Dir | Out-Null
   $cfg   = Get-Content (Join-Path $Dir 'config.json') -Raw | ConvertFrom-Json
-  $key   = Get-Secret $cfg.serviceKey
-  $token = Get-Secret $cfg.githubToken
+  $key   = (Get-Secret $cfg.serviceKey).Trim()
+  $token = (Get-Secret $cfg.githubToken).Trim()
   $gh = @{ 'Authorization' = "Bearer $token"; 'User-Agent' = 'exam-schedule-updater'; 'Accept' = 'application/vnd.github+json' }
 
   # Exams with a jmCd in manual.json get their own per-item schedule
